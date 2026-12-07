@@ -1,0 +1,30 @@
+{
+  "name": "WEAPTIC · El arma invisible — Javier Bardón",
+  "short_name": "WEAPTIC",
+  "description": "WeapTic. El arma invisible, de Javier Bardón. Una novela de suspense tecnológico sobre inteligencia artificial, poder y secretos.",
+  "start_url": "/web/bardon/",
+  "scope": "/web/bardon/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "bardon-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

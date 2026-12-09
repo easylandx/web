@@ -58,6 +58,23 @@ footer{padding-bottom:90px}
 @media(max-width:760px){.hero-text{font-size:15px}.hero-videos{grid-template-columns:repeat(2,1fr)}}
 .vwrap{position:relative;cursor:pointer}.vplay{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.6);opacity:0;transition:.2s;pointer-events:none}.vplay:after{content:"";position:absolute;left:21px;top:16px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}.vwrap.paused .vplay{opacity:1}
 .vsound{margin-top:16px;padding:11px 18px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);color:#fff;font:600 12px 'DM Sans',sans-serif;letter-spacing:.08em;border-radius:999px;cursor:pointer}.vsound:hover{border-color:#fff}
+.install-row{margin-top:14px}
+.imodal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.78);backdrop-filter:blur(6px)}
+.imodal[hidden]{display:none}
+.imodal-box{position:relative;width:min(100%,520px);max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--red);padding:34px 28px 26px;text-align:left;color:var(--paper)}
+.imodal-box h3{font:600 clamp(28px,5vw,36px)/1.1 'Playfair Display',serif;margin:10px 0 10px}
+.imodal-box h4{font:700 11px 'DM Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--red);margin:20px 0 8px}
+.imodal-box ol{margin:0;padding-left:20px;color:#cfcac7;font-size:14px;line-height:1.6}
+.imodal-box li{margin:4px 0}
+.imodal-box strong{color:var(--paper)}
+.im-lead{color:#aaa3a0;font-size:14px;margin:0 0 18px}
+.imodal-x{position:absolute;top:10px;right:14px;background:none;border:0;color:var(--paper);font-size:30px;line-height:1;cursor:pointer;padding:4px 8px}
+.im-tabs{display:flex;gap:8px;margin-bottom:6px}
+.im-tabs button{flex:1;padding:11px;background:transparent;border:1px solid var(--line);color:var(--muted);font:700 11px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.25s}
+.im-tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+.im-pane{display:none}.im-pane.on{display:block}
+.im-ok{margin-top:24px;width:100%;cursor:pointer}
+.credit{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);text-align:center}.credit a{color:var(--paper);border-bottom:1px solid var(--red);transition:.25s}.credit a:hover{color:var(--red)}
 </style>
 </head>
 <body>
@@ -108,10 +125,34 @@ footer{padding-bottom:90px}
   </div>
 </div></section>
 <section class="reserva" id="reservar"><div class="wrap reveal"><div class="section-label">Reserva tu ejemplar</div><h2>Reserva tu libro.</h2><p>Escribe tu nombre y pulsa el botón: se abrirá WhatsApp con tu solicitud lista para enviar a Javier.</p><form class="rform" id="reservaForm" autocomplete="name"><input type="text" id="nombre" name="nombre" placeholder="Tu nombre" aria-label="Tu nombre" required maxlength="80"><button class="btn" type="submit">Reservar libro</button></form></div></section>
-<section class="final-cta"><div class="wrap reveal"><div class="section-label">La tecnología tiene otra cara</div><h2>El arma más peligrosa es la que no puedes ver.</h2><p><em>WeapTic. El arma invisible</em>, de Javier Bardón. Una historia sobre inteligencia artificial, poder y el precio de saber demasiado.</p><a class="btn" href="https://www.editorialcuadranta.com/libro/weaptic_202843/" target="_blank" rel="noopener">Ver libro en Editorial Cuadranta <span class="arrow">↗</span></a></div></section>
+<section class="final-cta"><div class="wrap reveal"><div class="section-label">La tecnología tiene otra cara</div><h2>El arma más peligrosa es la que no puedes ver.</h2><p><em>WeapTic. El arma invisible</em>, de Javier Bardón. Una historia sobre inteligencia artificial, poder y el precio de saber demasiado.</p><a class="btn" href="https://www.editorialcuadranta.com/libro/weaptic_202843/" target="_blank" rel="noopener">Ver libro en Editorial Cuadranta <span class="arrow">↗</span></a><div class="install-row"><button type="button" class="btn ghost" id="installOpen" aria-haspopup="dialog">Instalar la app <span class="arrow">⤓</span></button></div></div></section>
 </main>
-<footer><div class="wrap foot"><span>© JAVIER BARDÓN · WEAPTIC</span><span>EL ARMA INVISIBLE</span><a href="#inicio">VOLVER ARRIBA ↑</a></div></footer>
+<footer><div class="wrap foot"><span>© JAVIER BARDÓN · WEAPTIC</span><span>EL ARMA INVISIBLE</span><a href="#inicio">VOLVER ARRIBA ↑</a></div><div class="wrap credit">Creado por <a href="https://easylandx.github.io" target="_blank" rel="noopener">EasyLandX</a></div></footer>
 <a class="wa-float" href="https://wa.me/34609100864" target="_blank" rel="noopener" aria-label="WhatsApp +34 609 10 08 64"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<div class="imodal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="imTitle" hidden>
+<div class="imodal-box">
+<button type="button" class="imodal-x" id="installClose" aria-label="Cerrar">&times;</button>
+<div class="section-label">Instalación</div>
+<h3 id="imTitle">Instala la app</h3>
+<p class="im-lead">Ábrela como una app más, a pantalla completa y desde tu pantalla de inicio. Sin tienda de aplicaciones.</p>
+<div class="im-tabs" role="tablist">
+<button type="button" role="tab" class="on" data-tab="phone">Teléfono</button>
+<button type="button" role="tab" data-tab="desk">Ordenador</button>
+</div>
+<div class="im-pane on" id="im-phone">
+<h4>iPhone / iPad (Safari)</h4>
+<ol><li>Abre esta página en <strong>Safari</strong>.</li><li>Toca el botón <strong>Compartir</strong> (cuadrado con flecha hacia arriba).</li><li>Elige <strong>«Añadir a pantalla de inicio»</strong>.</li><li>Toca <strong>Añadir</strong>.</li></ol>
+<h4>Android (Chrome)</h4>
+<ol><li>Abre esta página en <strong>Chrome</strong>.</li><li>Toca el menú <strong>⋮</strong> arriba a la derecha.</li><li>Elige <strong>«Instalar aplicación»</strong> o <strong>«Añadir a pantalla de inicio»</strong>.</li><li>Confirma con <strong>Instalar</strong>.</li></ol>
+</div>
+<div class="im-pane" id="im-desk">
+<h4>Windows / Mac / Linux (Chrome o Edge)</h4>
+<ol><li>Abre esta página en <strong>Chrome</strong> o <strong>Edge</strong>.</li><li>Pulsa el icono de <strong>instalar</strong> (pantalla con flecha) al final de la barra de direcciones.</li><li>Si no lo ves: menú <strong>⋮</strong> → <strong>«Instalar…»</strong> (o «Guardar y compartir → Instalar página como aplicación»).</li><li>Confirma con <strong>Instalar</strong>.</li></ol>
+<h4>Mac (Safari)</h4>
+<ol><li>Abre esta página en <strong>Safari</strong>.</li><li>En el menú, pulsa <strong>Archivo → Añadir al Dock</strong>.</li><li>Confirma con <strong>Añadir</strong>.</li></ol>
+</div>
+<button type="button" class="btn im-ok" id="installOk">Entendido</button>
+</div></div>
 <script>
 const progress=document.getElementById('progress');
 addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'});
@@ -142,6 +183,25 @@ if(p&&p.catch)p.catch(function(){
   function unlock(){evs.forEach(function(t){removeEventListener(t,unlock,true)});setMuted(false)}
   evs.forEach(function(t){addEventListener(t,unlock,true)});
 });
+})();
+(function(){
+var m=document.getElementById('installModal');if(!m)return;
+var last;
+function open(){last=document.activeElement;m.hidden=false;document.body.style.overflow='hidden';document.getElementById('installOk').focus()}
+function close(){m.hidden=true;document.body.style.overflow='';if(last&&last.focus)last.focus()}
+document.getElementById('installOpen').addEventListener('click',function(){
+  var ua=navigator.userAgent||'';var phone=/iPhone|iPad|iPod|Android/i.test(ua)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+  tab(phone?'phone':'desk');open();
+});
+['installClose','installOk'].forEach(function(id){document.getElementById(id).addEventListener('click',close)});
+m.addEventListener('click',function(e){if(e.target===m)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
+function tab(t){
+  m.querySelectorAll('.im-tabs button').forEach(function(b){var on=b.dataset.tab===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  document.getElementById('im-phone').classList.toggle('on',t==='phone');
+  document.getElementById('im-desk').classList.toggle('on',t==='desk');
+}
+m.querySelectorAll('.im-tabs button').forEach(function(b){b.addEventListener('click',function(){tab(b.dataset.tab)})});
 })();
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

@@ -54,6 +54,15 @@ footer{padding-bottom:90px}
 @media(max-width:760px){.hero-text{font-size:15px}.hero-videos{grid-template-columns:repeat(2,1fr)}}
 .vwrap{position:relative;cursor:pointer}.vplay{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.6);opacity:0;transition:.2s;pointer-events:none}.vplay:after{content:"";position:absolute;left:21px;top:16px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}.vwrap.paused .vplay{opacity:1}
 .vsound{margin-top:16px;padding:11px 18px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);color:#fff;font:600 12px 'DM Sans',sans-serif;letter-spacing:.08em;border-radius:999px;cursor:pointer}.vsound:hover{border-color:#fff}
+.install-row{margin-top:14px}.install-row .btn{cursor:pointer;font-family:'DM Sans',sans-serif}
+dialog#installDlg{width:min(560px,calc(100% - 34px));max-height:86vh;overflow:auto;padding:30px 28px;background:#141417;color:var(--paper);border:1px solid var(--line);border-radius:6px;font-family:'DM Sans',sans-serif}
+#installDlg::backdrop{background:rgba(0,0,0,.72)}
+#installDlg h3{font:600 30px/1.1 'Playfair Display',serif;margin:0 0 10px}#installDlg .dlg-intro{color:#b9b3b0;font-size:14px;line-height:1.7;margin:0 0 20px}
+#installDlg h4{font:11px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:22px 0 12px}
+#installDlg .dlg-item{padding:14px 16px;border:1px solid var(--line);border-radius:4px;margin-bottom:10px;background:#0f0f12}#installDlg .dlg-item strong{display:block;font-size:14px;margin-bottom:6px}
+#installDlg ol{margin:0;padding-left:20px;color:#c6c1be;font-size:14px;line-height:1.7}#installDlg em{color:#fff;font-style:normal;font-weight:600}
+#installDlg .dlg-x{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:15px;cursor:pointer}
+#installNow{margin-top:14px;cursor:pointer;font-family:'DM Sans',sans-serif}
 </style>
 </head>
 <body>
@@ -104,8 +113,19 @@ footer{padding-bottom:90px}
   </div>
 </div></section>
 <section class="reserva" id="reservar"><div class="wrap reveal"><div class="section-label">Reserva tu ejemplar</div><h2>Reserva tu libro.</h2><p>Escribe tu nombre y pulsa el botón: se abrirá WhatsApp con tu solicitud lista para enviar a Javier.</p><form class="rform" id="reservaForm" autocomplete="name"><input type="text" id="nombre" name="nombre" placeholder="Tu nombre" aria-label="Tu nombre" required maxlength="80"><button class="btn" type="submit">Reservar libro</button></form></div></section>
-<section class="final-cta"><div class="wrap reveal"><div class="section-label">La tecnología tiene otra cara</div><h2>El arma más peligrosa es la que no puedes ver.</h2><p><em>WeapTic. El arma invisible</em>, de Javier Bardón. Una historia sobre inteligencia artificial, poder y el precio de saber demasiado.</p><a class="btn" href="https://www.editorialcuadranta.com/libro/weaptic_202843/" target="_blank" rel="noopener">Ver libro en Editorial Cuadranta <span class="arrow">↗</span></a></div></section>
+<section class="final-cta"><div class="wrap reveal"><div class="section-label">La tecnología tiene otra cara</div><h2>El arma más peligrosa es la que no puedes ver.</h2><p><em>WeapTic. El arma invisible</em>, de Javier Bardón. Una historia sobre inteligencia artificial, poder y el precio de saber demasiado.</p><a class="btn" href="https://www.editorialcuadranta.com/libro/weaptic_202843/" target="_blank" rel="noopener">Ver libro en Editorial Cuadranta <span class="arrow">↗</span></a><div class="install-row"><button class="btn ghost" id="installBtn" type="button">Instalar la app <span class="arrow">⬇</span></button></div></div></section>
 </main>
+<dialog id="installDlg" aria-labelledby="installTitle"><button class="dlg-x" id="installClose" type="button" aria-label="Cerrar">✕</button>
+<h3 id="installTitle">Instala la app</h3>
+<p class="dlg-intro">Tendrás WeapTic en tu pantalla de inicio o escritorio, como una app más, sin pasar por ninguna tienda.</p>
+<div class="dlg-group"><h4>En el teléfono</h4>
+<div class="dlg-item"><strong>iPhone / iPad (Safari)</strong><ol><li>Pulsa el botón <em>Compartir</em> (el cuadrado con una flecha hacia arriba).</li><li>Elige <em>Añadir a pantalla de inicio</em>.</li><li>Pulsa <em>Añadir</em>.</li></ol></div>
+<div class="dlg-item"><strong>Android (Chrome)</strong><ol><li>Pulsa el menú <em>⋮</em> arriba a la derecha.</li><li>Elige <em>Instalar aplicación</em> o <em>Añadir a pantalla de inicio</em>.</li><li>Confirma con <em>Instalar</em>.</li></ol></div></div>
+<div class="dlg-group"><h4>En el ordenador</h4>
+<div class="dlg-item"><strong>PC o Mac (Chrome o Edge)</strong><ol><li>Busca el icono de instalar a la derecha de la barra de direcciones.</li><li>Si no aparece, abre el menú del navegador y elige <em>Instalar WeapTic</em> (en Chrome: <em>Guardar y compartir</em> › <em>Instalar página como aplicación</em>; en Edge: <em>Aplicaciones</em> › <em>Instalar este sitio como aplicación</em>).</li><li>Confirma con <em>Instalar</em>.</li></ol></div>
+<div class="dlg-item"><strong>Mac (Safari)</strong><ol><li>En el menú superior, abre <em>Archivo</em>.</li><li>Elige <em>Añadir al Dock</em>.</li><li>Pulsa <em>Añadir</em>.</li></ol></div></div>
+<button class="btn" id="installNow" type="button" hidden>Instalar ahora</button>
+</dialog>
 <footer><div class="wrap foot"><span>© JAVIER BARDÓN · WEAPTIC</span><span>EL ARMA INVISIBLE</span><a href="#inicio">VOLVER ARRIBA ↑</a></div></footer>
 <a class="wa-float" href="https://wa.me/34609100864" target="_blank" rel="noopener" aria-label="WhatsApp +34 609 10 08 64"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 <script>
@@ -138,6 +158,14 @@ if(p&&p.catch)p.catch(function(){
   function unlock(){evs.forEach(function(t){removeEventListener(t,unlock,true)});setMuted(false)}
   evs.forEach(function(t){addEventListener(t,unlock,true)});
 });
+})();
+(function(){var d=document.getElementById('installDlg'),dp=null,now=document.getElementById('installNow');
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;now.hidden=false});
+addEventListener('appinstalled',function(){now.hidden=true;dp=null});
+document.getElementById('installBtn').addEventListener('click',function(){d.showModal()});
+document.getElementById('installClose').addEventListener('click',function(){d.close()});
+d.addEventListener('click',function(e){if(e.target===d)d.close()});
+now.addEventListener('click',function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;now.hidden=true;d.close()})});
 })();
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

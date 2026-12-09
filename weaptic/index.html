@@ -191,11 +191,12 @@ addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-i
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 var WA_NUM='34609100864';
+var RESERVA_MSG='Quiero reservar WeapTic, firmado por Javier Bardón.';
 function isMobile(){return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
 function openWA(text){var q=text?'&text='+encodeURIComponent(text):'';
 if(isMobile()){location.href='whatsapp://send?phone='+WA_NUM+q}else{var w=window.open('https://web.whatsapp.com/send?phone='+WA_NUM+q,'_blank');if(!w)location.href='https://web.whatsapp.com/send?phone='+WA_NUM+q}}
-document.getElementById('reservaForm').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('nombre').value.trim();if(!n)return;openWA('Hola Javier, soy '+n+'. Quiero reservar un ejemplar de WeapTic. El arma invisible.')});
-document.querySelector('.wa-float').addEventListener('click',function(e){e.preventDefault();openWA('')});
+document.getElementById('reservaForm').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('nombre').value.trim();if(!n)return;openWA(RESERVA_MSG+' Soy '+n+'.')});
+document.querySelector('.wa-float').addEventListener('click',function(e){e.preventDefault();openWA(RESERVA_MSG)});
 (function(){var vs=[].slice.call(document.querySelectorAll('#heroVideos video')),cur=0,btn=document.getElementById('vsound');
 function label(){var m=vs[0].muted;btn.textContent=m?'🔇 Activar sonido':'🔊 Silenciar';btn.setAttribute('aria-pressed',!m)}
 function setMuted(m){vs.forEach(function(v){v.muted=m});label()}
@@ -238,7 +239,7 @@ m.querySelectorAll('.im-tabs button').forEach(function(b){b.addEventListener('cl
 (function(){
 var URL_WEB='https://easylandx.github.io/web/weaptic/';
 var MSG='Hay secretos que nunca debieron salir a la luz.\n\nWeapTic. El arma invisible, el thriller tecnológico de Javier Bardón. Una gran idea de regalo:\n'+URL_WEB;
-document.querySelectorAll('.js-share').forEach(function(b){b.addEventListener('click',function(){window.open('https://wa.me/?text='+encodeURIComponent(MSG),'_blank')})});
+document.querySelectorAll('.js-share').forEach(function(b){b.addEventListener('click',function(){var q='text='+encodeURIComponent(MSG);var mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(mob){location.href='whatsapp://send?'+q}else{var u='https://web.whatsapp.com/send?'+q;var w=window.open(u,'_blank');if(!w)location.href=u}})});
 var bar=document.getElementById('buybar');if(!bar||!('IntersectionObserver' in window))return;
 var vis={};
 function upd(){var hide=vis.hero||vis.res||vis.fin||vis.gift;bar.classList.toggle('show',!hide);document.body.classList.toggle('has-bar',!hide)}

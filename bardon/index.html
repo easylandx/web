@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#09090b">
 <meta name="description" content="WeapTic. El arma invisible, de Javier Bardón. Una novela de suspense tecnológico sobre inteligencia artificial, poder y secretos.">
 <link rel="canonical" href="https://easylandx.github.io/web/bardon/">
-<link rel="manifest" href="bardon.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/svg+xml" href="bardon-icon.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="/web/bardon/bardon.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/web/bardon/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="/web/bardon/bardon-icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/web/bardon/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Javier Bardón · WEAPTIC">
 <meta property="og:title" content="WEAPTIC · El arma invisible — Javier Bardón">
@@ -141,7 +141,7 @@ if(p&&p.catch)p.catch(function(){
 })();
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./bardon-sw.js').catch(() => {});
+    navigator.serviceWorker.register('/web/bardon/bardon-sw.js', { scope: '/web/bardon/' }).catch(() => {});
   });
 }
 </script>

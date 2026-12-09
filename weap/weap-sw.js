@@ -1,4 +1,4 @@
-const CACHE = 'weap-weaptic-v1';
+const CACHE = 'weap-weaptic-v2';
 const BASE = '/web/weap/';
 const ASSETS = [
   BASE,
@@ -9,7 +9,7 @@ const ASSETS = [
   BASE + 'icon-512.png',
   BASE + 'apple-touch-icon.png',
   BASE + 'favicon-32.png',
-  BASE + 'og.png'
+  BASE + 'og.png?v=2'
 ];
 
 self.addEventListener('install', event => {

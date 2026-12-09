@@ -1,14 +1,15 @@
-const CACHE = 'bardon-weaptic-v1';
+const CACHE = 'bardon-weaptic-v2';
+const BASE = '/web/bardon/';
 const ASSETS = [
-  './',
-  'index.html',
-  'bardon.webmanifest',
-  'bardon-icon.svg',
-  'icon-192.png',
-  'icon-512.png',
-  'apple-touch-icon.png',
-  'favicon-32.png',
-  'og.png'
+  BASE,
+  BASE + 'index.html',
+  BASE + 'bardon.webmanifest',
+  BASE + 'bardon-icon.svg',
+  BASE + 'icon-192.png',
+  BASE + 'icon-512.png',
+  BASE + 'apple-touch-icon.png',
+  BASE + 'favicon-32.png',
+  BASE + 'og.png'
 ];
 
 self.addEventListener('install', event => {
@@ -42,6 +43,6 @@ self.addEventListener('fetch', event => {
         }
         return response;
       })
-      .catch(() => caches.match(request).then(cached => cached || caches.match('index.html')))
+      .catch(() => caches.match(request).then(cached => cached || caches.match(BASE + 'index.html')))
   );
 });

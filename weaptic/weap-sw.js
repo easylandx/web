@@ -1,48 +1,73 @@
-const CACHE = 'weap-weaptic-v5';
+const CACHE = 'weaptic-site-v6';
 const BASE = '/web/weaptic/';
-const ASSETS = [
+const CORE_ASSETS = [
   BASE,
   BASE + 'index.html',
   BASE + 'weap.webmanifest',
+  BASE + 'og.jpg',
   BASE + 'bardon-icon.svg',
+  BASE + 'favicon-32.png',
+  BASE + 'apple-touch-icon.png',
   BASE + 'icon-192.png',
   BASE + 'icon-512.png',
-  BASE + 'apple-touch-icon.png',
-  BASE + 'favicon-32.png',
-  BASE + 'og.png?v=5'
+  BASE + 'icon-512-maskable.png'
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(ASSETS)).catch(() => {})
-  );
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.all(CORE_ASSETS.map(async path => {
+      try { await cache.add(path); } catch (e) { /* optional asset */ }
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys.filter(key => key.startsWith('weap-') && key !== CACHE).map(key => caches.delete(key))
-      )
-    ).then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith('weaptic-') && key !== CACHE)
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-  event.respondWith(
-    fetch(request)
-      .then(response => {
+  if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
         if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE).then(cache => cache.put(request, copy));
+          const cache = await caches.open(CACHE);
+          cache.put(request, response.clone()).catch(() => {});
         }
         return response;
-      })
-      .catch(() => caches.match(request).then(cached => cached || caches.match(BASE + 'index.html')))
-  );
+      } catch (error) {
+        return (await caches.match(request)) ||
+          (await caches.match(BASE + 'index.html')) ||
+          Response.error();
+      }
+    })());
+    return;
+  }
+
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    try {
+      const response = await fetch(request);
+      if (response && response.ok) {
+        const cache = await caches.open(CACHE);
+        cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    } catch (error) {
+      return Response.error();
+    }
+  })());
 });
